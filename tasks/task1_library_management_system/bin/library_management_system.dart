@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:library_management_system/book.dart';
 import 'package:library_management_system/ebook.dart';
-// import 'package:library_management_system/library_management_system.dart' as library_management_system;
 import 'package:library_management_system/printedBook.dart';
 
 Book? findBook(List<Book> books, String title) {
@@ -114,5 +113,4 @@ void main(List<String> arguments) {
     }
 
   }while (choice != 6);
-  // print('Hello world: ${library_management_system.calculate()}!');
 }
