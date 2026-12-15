@@ -1,0 +1,58 @@
+name: Flutter CI - Task2 Tests
+
+# IMPORTANT:
+# GitHub Actions only runs workflow files placed at the repository root:
+#   <repo-root>/.github/workflows/test.yml
+# Since this repo's git root is the parent folder (flutter-tasks-Robo-ST2026),
+# move/copy this file to ../.github/workflows/test.yml for GitHub Actions to run it.
+# (If task2 ever becomes its own repo root, remove `defaults.run.working-directory`.)
+
+on:
+  # Runs automatically whenever you push to `lab5SaadTest` before opening a PR
+  push:
+    branches:
+      - lab5SaadTest
+  # Also runs on pull requests targeting `master`
+  pull_request:
+    branches:
+      - master
+  # Allows manual trigger from the GitHub Actions tab
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Format, Analyze, and Test (task2)
+    runs-on: ubuntu-latest
+
+    # Run all Flutter/Dart commands inside the `task2` subfolder
+    defaults:
+      run:
+        working-directory: task2
+
+    steps:
+      # 1. Check out the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install Flutter SDK (stable channel) with caching enabled
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # 3. Install package dependencies
+      - name: Install dependencies
+        run: flutter pub get
+
+      # 4. Verify Dart code formatting
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      # 5. Run static analysis and lint checks
+      - name: Analyze code
+        run: flutter analyze --no-pub
+
+      # 6. Run unit and widget tests
+      - name: Run tests
+        run: flutter test
